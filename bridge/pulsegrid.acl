@@ -1,0 +1,19 @@
+# /etc/mosquitto/pulsegrid.acl
+#
+# user "pulsegrid" → aplicația web (browserul)
+#   poate CITI toate datele și poate SCRIE doar pe topic-urile de comandă
+#   (pulsegrid/cmd/#) — adică poate porni/opri încărcarea și poate schimba
+#   prioritățile invertorului. De aceea parola e obligatorie.
+user pulsegrid
+topic read pulsegrid/#
+topic read solar_assistant/#
+topic read sandisolar-controller/#
+topic write pulsegrid/cmd/#
+
+# user "bridge" → puntea de pe Pi (citește hardware-ul și publică datele)
+user bridge
+topic write pulsegrid/#
+topic write solar_assistant/#
+topic write sandisolar-controller/#
+topic read pulsegrid/#
+topic read pulsegrid/cmd/#

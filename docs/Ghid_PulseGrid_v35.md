@@ -21,7 +21,7 @@ Nu mai există cod Deye, nici referințe la Solar Assistant. Puntea publică și
 
 ---
 
-## 2. Cele trei pagini
+## 2. Cele patru pagini
 
 ### Acasă
 1. **Scena casei** — ilustrație 3D a casei (panouri PV pe acoperiș — **două șiruri, Pv1 pe garaj și Pv2 pe acoperișul principal** —, **invertorul montat sus, pe perete**, **bateria așezată pe sol, sub invertor, cu același design ca stația de încărcare**, mașina în garaj, **stația Feyree pe peretele din stânga garajului**, **stâlp de rețea mic în dreapta jos**). Valorile stau în **carduri glassmorphism** (fundal semi-transparent + blur, iconiță colorată pe categorie: auriu pentru PV, alb pentru casă, cyan pentru stația EV, verde pentru baterie, violet pentru rețea), legate de componentă prin **linii curbe punctate colorate cu glow**; cardul Baterie are și **inel SOC** cu procentul în centru (panouri PV pe acoperiș — **două șiruri, Pv1 pe garaj și Pv2 pe acoperișul principal** —, **invertorul montat sus, pe perete**, **bateria așezată pe sol, sub invertor, cu același design ca stația de încărcare**, mașina în garaj, **stația Feyree pe peretele din stânga garajului**, **stâlp de rețea mic în dreapta jos**) cu **linii de ghidaj** către fiecare componentă și valoarea live deasupra: Panouri PV, Casă, Stație EV, Baterie, Rețea. Sub fiecare valoare stă starea în cuvinte (Producând, Se descarcă, Export, Idle). Liniile se aprind și devin animate când pe circuit există putere, iar săgeata de pe baterie și rețea se întoarce când sensul se inversează.
@@ -40,6 +40,13 @@ Nu mai există cod Deye, nici referințe la Solar Assistant. Puntea publică și
 - putere, curent, tensiune, energie de sesiune, temperatura, starea (Încarcă / Fără vehicul / Finalizat…);
 - selector de curent 6–32 A (setarea se vede marcată);
 - **Pornește / Oprește** și **„Forțează încărcarea din rețea"**.
+
+### Flux
+- **schemă radială** a fluxului energetic: șirurile PV → TOTAL PV → Inverter → consumatori, cu bateria și rețeaua dedesubt;
+- fiecare nod e un **card glass** cu iconiță colorată pe categorie: auriu pentru PV, alb pentru casă, cyan pentru stația EV, verde pentru baterie, violet pentru rețea;
+- **cablurile arată sensul real**: săgeată la capătul primitor și puncte luminoase care se deplasează în funcție de putere; bateria se aprinde cyan la încărcare și portocaliu la descărcare, rețeaua roșu la import și verde la export;
+- valorile sunt live: **STRING 1 / STRING 2** cu V și A per șir, **TOTAL PV**, **Inverter** cu tensiune, curent și temperatură, **Casă**, **Stație EV**, **Baterie** cu inel SOC și kWh + puterea cu semn, **Rețea** cu import/export;
+- **layout radial și pe telefon** (carduri compacte, cadran mai înalt) — nu se reflowuiește într-o listă verticală.
 
 ---
 

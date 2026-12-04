@@ -273,6 +273,65 @@ details.more[open] summary::before{content:"▾ "}
 .tab span{font-size:19px;line-height:1}
 .tab.on{color:var(--tx)}
 
+/* ---------- pagina Flux: schema radiala a fluxului energetic ---------- */
+.flx{background:radial-gradient(130% 95% at 50% 40%,#0d1724,#060a11);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.flx-stage{position:relative;width:100%;aspect-ratio:4/5}
+@media(min-width:560px){.flx-stage{aspect-ratio:16/10}}
+@media(min-width:760px){.flx-stage{aspect-ratio:16/9}}
+.flx-pv1{left:3%;top:4%}
+.flx-pv2{right:3%;top:4%}
+.flx-total{left:50%;top:16%;transform:translateX(-50%)}
+.flx-inv{left:50%;top:40%;transform:translateX(-50%)}
+.flx-home{right:3%;top:36%}
+.flx-ev{left:3%;top:62%}
+.flx-bat{left:50%;top:72%;transform:translateX(-50%)}
+.flx-grid{right:3%;top:62%}
+@media(max-width:559px){
+  .flx-node{min-width:84px;max-width:34%;padding:5px 7px 6px;border-radius:11px}
+  .flx-node .n-t{font-size:7.5px;letter-spacing:.4px}
+  .flx-node .n-v{font-size:12px;margin-top:1px}
+  .flx-node .n-s{font-size:8px;margin-top:1px}
+  .flx-ic{width:17px;height:17px;border-radius:6px;font-size:9px}
+  .flx-ring{width:21px;height:21px}
+  .flx-ring text{font-size:6px}
+  .flx-hd{gap:5px}
+  .flx-pv1{left:2%;top:2%}
+  .flx-pv2{right:2%;top:2%}
+  .flx-total{top:16%}
+  .flx-inv{top:41%}
+  .flx-home{top:39%}
+  .flx-ev{top:64%}
+  .flx-bat{top:74%}
+  .flx-grid{top:64%}
+}
+.flx-cv{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.flx-node{
+  position:absolute;z-index:3;min-width:112px;max-width:47%;padding:7px 10px 8px;border-radius:14px;line-height:1.2;
+  background:rgba(12,21,31,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(232,241,248,.16);box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(232,241,248,.07)
+}
+.flx-node .n-t{display:block;font-size:8.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--mut)}
+.flx-node .n-v{display:block;font-size:15px;font-weight:680;font-family:var(--mono);letter-spacing:-.3px;margin-top:2px;white-space:nowrap}
+.flx-node .n-s{display:block;font-size:9.5px;font-style:normal;color:var(--mut2);margin-top:1px;white-space:nowrap}
+.flx-hd{display:flex;align-items:center;gap:7px}
+.flx-ic{width:22px;height:22px;border-radius:8px;display:grid;place-items:center;flex:0 0 auto;font-size:11px;line-height:1}
+.flx-am{border-color:rgba(246,183,60,.36);box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 20px rgba(246,183,60,.15)}
+.flx-am .flx-ic{background:var(--am-s);color:var(--am)} .flx-am .n-t{color:var(--am)}
+.flx-cy{border-color:rgba(49,199,234,.36);box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 20px rgba(49,199,234,.15)}
+.flx-cy .flx-ic{background:var(--cy-s);color:var(--cy)} .flx-cy .n-t{color:var(--cy)}
+.flx-em{border-color:rgba(47,208,122,.36);box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 20px rgba(47,208,122,.15)}
+.flx-em .flx-ic{background:var(--em-s);color:var(--em)} .flx-em .n-t{color:var(--em)}
+.flx-vi{border-color:rgba(157,140,255,.36);box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 20px rgba(157,140,255,.15)}
+.flx-vi .flx-ic{background:var(--vi-s);color:var(--vi)} .flx-vi .n-t{color:var(--vi)}
+.flx-wh{border-color:rgba(232,241,248,.3)}
+.flx-wh .flx-ic{background:rgba(232,241,248,.1);color:var(--tx)}
+.flx-ring{width:30px;height:30px;flex:0 0 auto}
+.flx-ring svg{width:100%;height:100%;display:block}
+.flx-ring .rbg{fill:none;stroke:#22303f;stroke-width:3.4}
+.flx-ring .rfg{fill:none;stroke:var(--em);stroke-width:3.4;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.flx-ring text{font-family:var(--mono);font-size:8px;font-weight:680;fill:var(--tx)}
+.flx-note{padding:10px 13px 12px;font-size:10.5px;color:var(--mut2);line-height:1.5}
+
 /* ---------- dialog ---------- */
 dialog{
   border:none;border-radius:var(--r);background:var(--card);color:var(--tx);padding:0;
@@ -507,12 +566,55 @@ dialog::backdrop{background:rgba(3,6,10,.72);backdrop-filter:blur(3px)}
       <div class="note" id="evNote">Suprplus = flacăra de la punte.</div>
     </div>
   </section>
+  <section class="page" data-page="flux">
+    <div class="flx">
+      <div class="flx-stage" id="flxStage">
+        <canvas class="flx-cv" id="flxCanvas"></canvas>
+        <div class="flx-node am flx-pv1" id="nPv1">
+          <div class="flx-hd"><span class="flx-ic">☀</span><span class="n-t">String 1 · PV1</span></div>
+          <span class="n-v" id="fxPv1">– V · – A</span><span class="n-s" id="fxSPv1">– kW</span>
+        </div>
+        <div class="flx-node am flx-pv2" id="nPv2">
+          <div class="flx-hd"><span class="flx-ic">☀</span><span class="n-t">String 2 · PV2</span></div>
+          <span class="n-v" id="fxPv2">– V · – A</span><span class="n-s" id="fxSPv2">– kW</span>
+        </div>
+        <div class="flx-node am flx-total" id="nTotal">
+          <div class="flx-hd"><span class="flx-ic">Σ</span><span class="n-t">Total PV</span></div>
+          <span class="n-v" id="fxTotal">0.0 kW</span><span class="n-s" id="fxSTotal">Inactiv</span>
+        </div>
+        <div class="flx-node wh flx-inv" id="nInv">
+          <div class="flx-hd"><span class="flx-ic">⚡</span><span class="n-t">Inverter</span></div>
+          <span class="n-v" id="fxInv">– V · – A</span><span class="n-s" id="fxSInv">– °C</span>
+        </div>
+        <div class="flx-node wh flx-home" id="nHome">
+          <div class="flx-hd"><span class="flx-ic">⌂</span><span class="n-t">Casă</span></div>
+          <span class="n-v" id="fxHome">0.0 kW</span><span class="n-s" id="fxSHome">Oprire</span>
+        </div>
+        <div class="flx-node cy flx-ev" id="nEv">
+          <div class="flx-hd"><span class="flx-ic">⚡</span><span class="n-t">Stație EV</span></div>
+          <span class="n-v" id="fxEv">0.0 kW</span><span class="n-s" id="fxSEv">Fără vehicul</span>
+        </div>
+        <div class="flx-node em flx-bat" id="nBat">
+          <div class="flx-hd"><span class="flx-ic">▮</span><span class="n-t">Baterie</span>
+            <span class="flx-ring"><svg viewBox="0 0 36 36"><g transform="rotate(-90 18 18)"><circle class="rbg" cx="18" cy="18" r="15"/><circle id="flxSocRing" class="rfg" cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></g><text id="flxSocPct" x="18" y="21" text-anchor="middle">–</text></svg></span>
+          </div>
+          <span class="n-v" id="fxBat">– kWh</span><span class="n-s" id="fxSBat">Oprire</span>
+        </div>
+        <div class="flx-node vi flx-grid" id="nGrid">
+          <div class="flx-hd"><span class="flx-ic">▦</span><span class="n-t">Rețea</span></div>
+          <span class="n-v" id="fxGrid">0.0 kW</span><span class="n-s" id="fxSGrid">Idle</span>
+        </div>
+      </div>
+      <div class="flx-note" id="flxNote">Săgețile arată sensul real al fluxului; punctele luminoase se deplasează în funcție de putere.</div>
+    </div>
+  </section>
 </main>
 
 <nav class="tabs">
   <button class="tab on" data-go="home"><span>⌂</span>Acasă</button>
   <button class="tab" data-go="battery"><span>▮</span>Baterie</button>
   <button class="tab" data-go="ev"><span>⚡</span>EV</button>
+  <button class="tab" data-go="flux"><span>⇄</span>Flux</button>
 </nav>
 
 <dialog id="setup">
@@ -971,7 +1073,7 @@ function render(){
   lbl('vGrid','sGrid',gridW,
       gridW>20?'Import':gridW<-20?'Export':'Idle',
       gridW>20?'vio':gridW<-20?'cool':'');
-  set('vGrid',(gridW>0?'+':'')+kw(gridW)+' kW');
+  set('fxGrid',(gridW>0?'+':'')+kw(gridW)+' kW');
 
   line('lnSolar1',pv>20,false); dot('dotSolar1',pv>20);
   line('lnSolar2',pv>20,false); dot('dotSolar2',pv>20);
@@ -979,6 +1081,7 @@ function render(){
   line('lnEv',Math.abs(evW)>20,false); dot('dotEv',Math.abs(evW)>20);
   line('lnBat',Math.abs(batW)>20,batW<-20); dot('dotBat',Math.abs(batW)>20);
   line('lnGrid',Math.abs(gridW)>20,gridW<0); dot('dotGrid',Math.abs(gridW)>20);
+  FLX.update();
 
   // carduri
   const remAh=num(d.bms_battery_remaining), batV=num(d.battery_voltage,0)||0;
@@ -1473,6 +1576,175 @@ const FX = {
   stop(){ this.running=false; cancelAnimationFrame(this.raf); }
 };
 
+/* ═══════════════ pagina Flux: schema radiala, cabluri cu flux animat ═══════════════ */
+const FLX={
+  cv:null,ctx:null,stage:null,W:0,H:0,raf:0,on:false,t0:0,
+  C:{am:[246,183,60],cy:[49,199,234],em:[47,208,122],vi:[157,140,255],wh:[232,241,248],co:[255,107,107]},
+  links:[
+    {a:'nPv1',b:'nTotal',k:'pv1'},
+    {a:'nPv2',b:'nTotal',k:'pv2'},
+    {a:'nTotal',b:'nInv',k:'pv'},
+    {a:'nInv',b:'nHome',k:'load'},
+    {a:'nInv',b:'nEv',k:'ev'},
+    {a:'nBat',b:'nInv',k:'bat'},
+    {a:'nGrid',b:'nInv',k:'grid'}
+  ],
+  init(){
+    this.cv=document.getElementById('flxCanvas');
+    this.stage=document.getElementById('flxStage');
+    if(!this.cv||!this.stage) return;
+    this.ctx=this.cv.getContext('2d');
+    new ResizeObserver(()=>this.resize()).observe(this.stage);
+    this.resize();
+  },
+  resize(){
+    if(!this.cv||!this.ctx) return;
+    const r=this.cv.getBoundingClientRect();
+    const dpr=Math.min(window.devicePixelRatio||1,2.5);
+    this.W=r.width; this.H=r.height;
+    this.cv.width=Math.round(r.width*dpr);
+    this.cv.height=Math.round(r.height*dpr);
+    this.ctx.setTransform(dpr,0,0,dpr,0,0);
+  },
+  show(on){
+    if(on===this.on) return;
+    this.on=on;
+    if(on){ this.t0=performance.now(); this.loop(this.t0); }
+    else cancelAnimationFrame(this.raf);
+  },
+  loop(ts){
+    if(!this.on) return;
+    this.update();
+    this.draw(ts);
+    this.raf=requestAnimationFrame(t=>this.loop(t));
+  },
+  box(id){
+    const el=document.getElementById(id);
+    if(!el) return null;
+    const st=this.stage.getBoundingClientRect(), r=el.getBoundingClientRect();
+    return {l:r.left-st.left,t:r.top-st.top,r:r.right-st.left,b:r.bottom-st.top,
+            w:r.width,h:r.height,
+            cx:r.left-st.left+r.width/2,cy:r.top-st.top+r.height/2};
+  },
+  edge(B,p){
+    const dx=p.x-B.cx, dy=p.y-B.cy;
+    if(Math.abs(dx)*B.h>Math.abs(dy)*B.w){
+      const t=((dx>0?B.r:B.l)-B.cx)/(dx||1);
+      return {x:B.cx+dx*t,y:B.cy+dy*t};
+    }
+    const t=((dy>0?B.b:B.t)-B.cy)/(dy||1);
+    return {x:B.cx+dx*t,y:B.cy+dy*t};
+  },
+  curve(p0,p3){
+    const dx=p3.x-p0.x, dy=p3.y-p0.y, len=Math.hypot(dx,dy)||1;
+    const off=Math.min(len*0.16,60);
+    const nx=-dy/len, ny=dx/len;
+    return {p0:p0,p3:p3,
+      p1:{x:p0.x+dx*0.3+nx*off,y:p0.y+dy*0.3+ny*off},
+      p2:{x:p0.x+dx*0.7+nx*off,y:p0.y+dy*0.7+ny*off}};
+  },
+  at(c,t){
+    const u=1-t,a=u*u*u,b=3*u*u*t,d=3*u*t*t,e=t*t*t;
+    return {x:a*c.p0.x+b*c.p1.x+d*c.p2.x+e*c.p3.x,
+            y:a*c.p0.y+b*c.p1.y+d*c.p2.y+e*c.p3.y};
+  },
+  state(){
+    const d=S.data||{};
+    const pv=num(d.pv_power,0)||0;
+    const load=num(d.load_power,0)||0;
+    const ev=num(d.ev_power,0)||0;
+    const bat=num(d.battery_power,0)||0;
+    const grid=num(d.grid_power,0)||0;
+    const v1=num(d.pv1_voltage),i1=num(d.pv1_current);
+    const v2=num(d.pv2_voltage),i2=num(d.pv2_current);
+    const p1=(v1&&i1)?v1*i1:pv/2, p2=(v2&&i2)?v2*i2:pv/2;
+    return {
+      pv1:{w:p1,dir:1,c:'am'}, pv2:{w:p2,dir:1,c:'am'}, pv:{w:pv,dir:1,c:'am'},
+      load:{w:load,dir:1,c:'wh'}, ev:{w:ev,dir:1,c:'cy'},
+      bat:{w:bat,dir:bat>=0?-1:1,c:bat>=0?'cy':'am'},
+      grid:{w:grid,dir:grid>=0?-1:1,c:grid>=0?'co':'em'}
+    };
+  },
+  draw(ts){
+    const ctx=this.ctx;
+    if(!ctx||!this.W) return;
+    ctx.clearRect(0,0,this.W,this.H);
+    const st=this.state();
+    const time=(ts-this.t0)/1000;
+    for(const L of this.links){
+      const A=this.box(L.a), B=this.box(L.b);
+      if(!A||!B) continue;
+      const p0=this.edge(A,{x:B.cx,y:B.cy});
+      const p3=this.edge(B,{x:A.cx,y:A.cy});
+      const c=this.curve(p0,p3);
+      const s=st[L.k], mag=Math.abs(s.w||0), active=mag>30;
+      const rgb=this.C[s.c];
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(p0.x,p0.y);
+      ctx.bezierCurveTo(c.p1.x,c.p1.y,c.p2.x,c.p2.y,p3.x,p3.y);
+      ctx.lineWidth=active?2:1.2;
+      ctx.lineCap='round';
+      ctx.strokeStyle=active?('rgba('+rgb+',.55)'):'rgba(232,241,248,.07)';
+      if(active){ctx.shadowColor='rgba('+rgb+',.45)';ctx.shadowBlur=8;}
+      ctx.stroke();
+      ctx.restore();
+      if(!active) continue;
+      const ang=Math.atan2(p3.y-c.p2.y,p3.x-c.p2.x);
+      ctx.save();
+      ctx.translate(p3.x,p3.y); ctx.rotate(ang);
+      ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(-7,-3.4); ctx.lineTo(-7,3.4); ctx.closePath();
+      ctx.fillStyle='rgba('+rgb+',.9)'; ctx.fill();
+      ctx.restore();
+      const sp=(0.16+Math.min(1,mag/4000)*0.5)*(s.dir>=0?1:-1);
+      for(let i=0;i<3;i++){
+        let t=(time*sp+i/3)%1; if(t<0) t+=1;
+        const p=this.at(c,t);
+        const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,5);
+        g.addColorStop(0,'rgba(255,255,255,.95)');
+        g.addColorStop(.3,'rgba('+rgb+',.75)');
+        g.addColorStop(1,'rgba('+rgb+',0)');
+        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(p.x,p.y,5,0,6.2832); ctx.fill();
+      }
+    }
+  },
+  update(){
+    const d=S.data||{};
+    const pv=num(d.pv_power,0)||0;
+    const load=num(d.load_power,0)||0;
+    const ev=num(d.ev_power,0)||0;
+    const bat=num(d.battery_power,0)||0;
+    const grid=num(d.grid_power,0)||0;
+    const bv=num(d.battery_voltage,0)||0, bc=num(d.battery_current,0)||0;
+    const temp=num(d.temperature);
+    const soc=num(d.battery_soc);
+    const v1=num(d.pv1_voltage), i1=num(d.pv1_current);
+    const v2=num(d.pv2_voltage), i2=num(d.pv2_current);
+    const remAh=num(d.bms_battery_remaining);
+    const kwh=(remAh!==null&&bv>0)?(remAh*bv/1000):null;
+    const kw=v=>((v||0)/1000).toFixed(1);
+    set('fxPv1',(v1&&i1)?(Math.round(v1)+' V · '+Math.round(i1)+' A'):'– V · – A');
+    set('fxSPv1',kw((v1&&i1)?v1*i1:pv/2)+' kW');
+    set('fxPv2',(v2&&i2)?(Math.round(v2)+' V · '+Math.round(i2)+' A'):'– V · – A');
+    set('fxSPv2',kw((v2&&i2)?v2*i2:pv/2)+' kW');
+    set('fxTotal',kw(pv)+' kW');
+    set('fxSTotal',pv>20?'Producând':'Inactiv');
+    set('fxInv',bv>0?(Math.round(bv)+' V · '+Math.round(Math.abs(bc))+' A'):'– V · – A');
+    set('fxSInv',temp!==null?(Math.round(temp)+' °C'):'– °C');
+    set('fxHome',kw(load)+' kW');
+    set('fxSHome',load>20?'Consum':'Oprire');
+    set('fxEv',kw(ev)+' kW');
+    set('fxSEv',d.ev_state_label||(d.ev_on?'Încarcă':'Fără vehicul'));
+    set('fxBat',kwh!==null?(kwh.toFixed(1)+' kWh'):'– kWh');
+    set('fxSBat',bat>20?('Se încarcă · '+kw(bat)+' kW'):bat<-20?('Se descarcă · '+kw(bat)+' kW'):'Oprire');
+    set('vGrid',(grid>0?'+':'')+kw(grid)+' kW');
+    set('fxSGrid',grid>20?'Import':grid<-20?'Export':'Idle');
+    const ring=document.getElementById('flxSocRing');
+    if(ring) ring.setAttribute('stroke-dashoffset',String(100-(soc!==null?Math.max(0,Math.min(100,soc)):0)));
+    set('flxSocPct',soc!==null?(Math.round(soc)+'%'):'–');
+  }
+};
+
 /* ═══════════════ navigație ═══════════════ */
 $$('.tab').forEach(t=>t.addEventListener('click',()=>{
   $$('.tab').forEach(x=>x.classList.remove('on'));
@@ -1481,6 +1753,7 @@ $$('.tab').forEach(t=>t.addEventListener('click',()=>{
   const pg=document.querySelector('[data-page="'+t.dataset.go+'"]');
   if(pg)pg.classList.add('on');
   S.page=t.dataset.go;
+  FLX.show(t.dataset.go==='flux');
   window.scrollTo(0,0);
 }));
 
@@ -1574,8 +1847,12 @@ renderCells();
 render();
 FX.init();
 FX.start();
+FLX.init();
 window.__PG={S,DEMO,FX,Mqtt,cfg:()=>cfg};   // hook de depanare (util pe Pi)
-document.addEventListener('visibilitychange',()=>{ if(document.hidden) FX.stop(); else FX.start(); });
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){ FX.stop(); FLX.show(false); }
+  else { FX.start(); if(S.page==='flux') FLX.show(true); }
+});
 if(!localStorage.getItem(CK)||/#demo/i.test(location.hash)){
   // fără broker configurat (sau #demo în URL): pornește în mod demo ca să poată fi văzut efectiv
   DEMO.set(true);

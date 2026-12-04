@@ -1198,12 +1198,53 @@ $('#pCharge').addEventListener('change',()=>{S.touched.pCharge=1;});
 $('#pSource').addEventListener('change',()=>{S.touched.pSource=1;});
 S.touched={};
 
+/* ═══════════════ mod demo (#demo în URL) — date simulate, fără MQTT ════════ */
+const DEMO=/#demo/i.test(location.hash)||/[?&]demo/.test(location.search);
+const DEMO_SCEN=[
+  {pv:9800,load:1200,batt:1500,ev:7000,soc:87,pv1v:335,pv2v:328,temp:44.2},
+  {pv:5100,load:1800,batt:-800,ev:7000,soc:84,pv1v:332,pv2v:325,temp:40.6},
+  {pv:0,   load:2300,batt:-1800,ev:0,   soc:80,temp:33.1},
+  {pv:0,   load:900, batt:0,    ev:7000,soc:79,temp:29.8},
+  {pv:6200,load:1100,batt:2400, ev:0,   soc:82,pv1v:318,pv2v:311,temp:31.5}
+];
+function demoStart(){
+  setPill('on');set('pillTxt','demo');
+  toast('Mod demo: date simulate');
+  let i=0;
+  const step=()=>{
+    const sc=DEMO_SCEN[i%DEMO_SCEN.length];i++;
+    const j=v=>Math.round(v*(0.985+Math.random()*0.03));
+    const pv=j(sc.pv),load=j(sc.load),batt=j(sc.batt),ev=j(sc.ev);
+    const grid=load+ev+batt-pv;
+    const soc=sc.soc,volt=48+soc*0.045,kwh=soc*0.12;
+    Object.assign(S.data,{
+      pv_power:pv,
+      pv1_voltage:sc.pv1v||0,pv1_current:sc.pv1v?+(pv/2/sc.pv1v).toFixed(1):0,
+      pv2_voltage:sc.pv2v||0,pv2_current:sc.pv2v?+(pv/2/sc.pv2v).toFixed(1):0,
+      load_power:load,grid_power:grid,
+      battery_power:batt,battery_current:+(batt/volt).toFixed(1),
+      battery_soc:soc,battery_voltage:+volt.toFixed(1),battery_temp:28.4,temperature:+(sc.temp+(Math.random()-.5)).toFixed(1),
+      bms_connected:1,bms_battery_soh:98,bms_battery_cycles:214,bms_battery_remaining:Math.round(kwh*1000/volt),
+      ev_power:ev,ev_on:ev>0,ev_state:ev>0?'charging':'no_connect',
+      ev_state_label:ev>0?'Încarcă':'Fără vehicul',
+      ev_current:ev>0?+(ev/230).toFixed(1):0,ev_voltage:ev>0?230:0,
+      ev_session_energy:ev>0?+(11.2+i*0.9).toFixed(2):0,
+      ev_setpoint:32,ev_temp:24,grid_force:0,charge_priority:2,source_priority:2
+    });
+    schedule();
+  };
+  step();
+  setInterval(step,4000);
+}
+
 /* ═══════════════ pornire ═══════════════ */
 buildAmps();
 renderBmsList();
 renderCells();
 render();
-if(!localStorage.getItem(CK)){
+if(DEMO){
+  demoStart();
+}else if(!localStorage.getItem(CK)){
   // prima pornire: cere adresa brokerului și credențialele
   openSetup();
 }else{

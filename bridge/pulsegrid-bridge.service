@@ -1,0 +1,16 @@
+[Unit]
+Description=PulseGrid Bridge (SANDISOLAR SD-PRO-EU + JK BMS + Feyree -> MQTT)
+After=network-online.target bluetooth.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/pg_bridge
+ExecStart=/home/pi/pg_bridge/venv/bin/python3 /home/pi/pg_bridge/pulsegrid_bridge.py
+Restart=always
+RestartSec=15
+Environment=PGB_CONFIG=/home/pi/pg_bridge/config.json
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+# secrete si configuratie locala
+bridge/config.json
+.env
+*.key
+*.pem
+
+# python
+venv/
+__pycache__/
+*.pyc
+
+# node (broker de test)
+node_modules/
+
+# build
+*.zip
+.DS_Store

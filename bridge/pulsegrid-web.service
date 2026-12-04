@@ -1,0 +1,15 @@
+[Unit]
+Description=PulseGrid — server static pentru fișierul HTML (alternativă la nginx)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/pulsegrid
+ExecStart=/usr/bin/python3 -m http.server 8099 --bind 0.0.0.0
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

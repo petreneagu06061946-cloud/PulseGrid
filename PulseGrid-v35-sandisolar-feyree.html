@@ -273,64 +273,11 @@ details.more[open] summary::before{content:"▾ "}
 .tab span{font-size:19px;line-height:1}
 .tab.on{color:var(--tx)}
 
-/* ---------- pagina Flux: schema radiala a fluxului energetic ---------- */
-.flx{background:radial-gradient(130% 95% at 50% 40%,#0d1724,#060a11);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.flx-stage{position:relative;width:100%;aspect-ratio:4/5}
-@media(min-width:560px){.flx-stage{aspect-ratio:16/10}}
-@media(min-width:760px){.flx-stage{aspect-ratio:16/9}}
-.flx-pv1{left:3%;top:4%}
-.flx-pv2{right:3%;top:4%}
-.flx-total{left:50%;top:16%;transform:translateX(-50%)}
-.flx-inv{left:50%;top:40%;transform:translateX(-50%)}
-.flx-home{right:3%;top:36%}
-.flx-ev{left:3%;top:62%}
-.flx-bat{left:50%;top:72%;transform:translateX(-50%)}
-.flx-grid{right:3%;top:62%}
-@media(max-width:559px){
-  .flx-node{min-width:84px;max-width:34%;padding:5px 7px 6px;border-radius:11px}
-  .flx-node .n-t{font-size:7.5px;letter-spacing:.4px}
-  .flx-node .n-v{font-size:12px;margin-top:1px}
-  .flx-node .n-s{font-size:8px;margin-top:1px}
-  .flx-ic{width:17px;height:17px;border-radius:6px;font-size:9px}
-  .flx-ring{width:21px;height:21px}
-  .flx-ring text{font-size:6px}
-  .flx-hd{gap:5px}
-  .flx-pv1{left:2%;top:2%}
-  .flx-pv2{right:2%;top:2%}
-  .flx-total{top:16%}
-  .flx-inv{top:41%}
-  .flx-home{top:39%}
-  .flx-ev{top:64%}
-  .flx-bat{top:74%}
-  .flx-grid{top:64%}
-}
-.flx-cv{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.flx-node{
-  position:absolute;z-index:3;min-width:112px;max-width:47%;padding:7px 10px 8px;border-radius:14px;line-height:1.2;
-  background:rgba(12,21,31,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border:1px solid rgba(232,241,248,.16);box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(232,241,248,.07)
-}
-.flx-node .n-t{display:block;font-size:8.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--mut)}
-.flx-node .n-v{display:block;font-size:15px;font-weight:680;font-family:var(--mono);letter-spacing:-.3px;margin-top:2px;white-space:nowrap}
-.flx-node .n-s{display:block;font-size:9.5px;font-style:normal;color:var(--mut2);margin-top:1px;white-space:nowrap}
-.flx-hd{display:flex;align-items:center;gap:7px}
-.flx-ic{width:22px;height:22px;border-radius:8px;display:grid;place-items:center;flex:0 0 auto;font-size:11px;line-height:1}
-.flx-am{border-color:rgba(246,183,60,.36);box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 20px rgba(246,183,60,.15)}
-.flx-am .flx-ic{background:var(--am-s);color:var(--am)} .flx-am .n-t{color:var(--am)}
-.flx-cy{border-color:rgba(49,199,234,.36);box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 20px rgba(49,199,234,.15)}
-.flx-cy .flx-ic{background:var(--cy-s);color:var(--cy)} .flx-cy .n-t{color:var(--cy)}
-.flx-em{border-color:rgba(47,208,122,.36);box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 20px rgba(47,208,122,.15)}
-.flx-em .flx-ic{background:var(--em-s);color:var(--em)} .flx-em .n-t{color:var(--em)}
-.flx-vi{border-color:rgba(157,140,255,.36);box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 20px rgba(157,140,255,.15)}
-.flx-vi .flx-ic{background:var(--vi-s);color:var(--vi)} .flx-vi .n-t{color:var(--vi)}
-.flx-wh{border-color:rgba(232,241,248,.3)}
-.flx-wh .flx-ic{background:rgba(232,241,248,.1);color:var(--tx)}
-.flx-ring{width:30px;height:30px;flex:0 0 auto}
-.flx-ring svg{width:100%;height:100%;display:block}
-.flx-ring .rbg{fill:none;stroke:#22303f;stroke-width:3.4}
-.flx-ring .rfg{fill:none;stroke:var(--em);stroke-width:3.4;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
-.flx-ring text{font-family:var(--mono);font-size:8px;font-weight:680;fill:var(--tx)}
-.flx-note{padding:10px 13px 12px;font-size:10.5px;color:var(--mut2);line-height:1.5}
+.flx{position:relative;width:100%;background:#010818;border:1px solid rgba(96,146,214,.12);border-radius:var(--r);overflow:hidden}
+.flx-svg{display:block;width:100%;height:auto}
+.flx-note{padding:10px 4px 0;font-size:10.5px;color:var(--mut2);line-height:1.55}
+body.flux main{max-width:1204px;padding:10px 10px 20px}
+@media(max-width:760px){body.flux main{max-width:560px;padding:8px 8px 18px}.flx{border-radius:12px}}
 
 /* ---------- dialog ---------- */
 dialog{
@@ -568,45 +515,15 @@ dialog::backdrop{background:rgba(3,6,10,.72);backdrop-filter:blur(3px)}
   </section>
   <section class="page" data-page="flux">
     <div class="flx">
-      <div class="flx-stage" id="flxStage">
-        <canvas class="flx-cv" id="flxCanvas"></canvas>
-        <div class="flx-node am flx-pv1" id="nPv1">
-          <div class="flx-hd"><span class="flx-ic">☀</span><span class="n-t">String 1 · PV1</span></div>
-          <span class="n-v" id="fxPv1">– V · – A</span><span class="n-s" id="fxSPv1">– kW</span>
-        </div>
-        <div class="flx-node am flx-pv2" id="nPv2">
-          <div class="flx-hd"><span class="flx-ic">☀</span><span class="n-t">String 2 · PV2</span></div>
-          <span class="n-v" id="fxPv2">– V · – A</span><span class="n-s" id="fxSPv2">– kW</span>
-        </div>
-        <div class="flx-node am flx-total" id="nTotal">
-          <div class="flx-hd"><span class="flx-ic">Σ</span><span class="n-t">Total PV</span></div>
-          <span class="n-v" id="fxTotal">0.0 kW</span><span class="n-s" id="fxSTotal">Inactiv</span>
-        </div>
-        <div class="flx-node wh flx-inv" id="nInv">
-          <div class="flx-hd"><span class="flx-ic">⚡</span><span class="n-t">Inverter</span></div>
-          <span class="n-v" id="fxInv">– V · – A</span><span class="n-s" id="fxSInv">– °C</span>
-        </div>
-        <div class="flx-node wh flx-home" id="nHome">
-          <div class="flx-hd"><span class="flx-ic">⌂</span><span class="n-t">Casă</span></div>
-          <span class="n-v" id="fxHome">0.0 kW</span><span class="n-s" id="fxSHome">Oprire</span>
-        </div>
-        <div class="flx-node cy flx-ev" id="nEv">
-          <div class="flx-hd"><span class="flx-ic">⚡</span><span class="n-t">Stație EV</span></div>
-          <span class="n-v" id="fxEv">0.0 kW</span><span class="n-s" id="fxSEv">Fără vehicul</span>
-        </div>
-        <div class="flx-node em flx-bat" id="nBat">
-          <div class="flx-hd"><span class="flx-ic">▮</span><span class="n-t">Baterie</span>
-            <span class="flx-ring"><svg viewBox="0 0 36 36"><g transform="rotate(-90 18 18)"><circle class="rbg" cx="18" cy="18" r="15"/><circle id="flxSocRing" class="rfg" cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></g><text id="flxSocPct" x="18" y="21" text-anchor="middle">–</text></svg></span>
-          </div>
-          <span class="n-v" id="fxBat">– kWh</span><span class="n-s" id="fxSBat">Oprire</span>
-        </div>
-        <div class="flx-node vi flx-grid" id="nGrid">
-          <div class="flx-hd"><span class="flx-ic">▦</span><span class="n-t">Rețea</span></div>
-          <span class="n-v" id="fxGrid">0.0 kW</span><span class="n-s" id="fxSGrid">Idle</span>
-        </div>
-      </div>
-      <div class="flx-note" id="flxNote">Săgețile arată sensul real al fluxului; punctele luminoase se deplasează în funcție de putere.</div>
+      <svg class="flx-svg" id="flxSvg" viewBox="0 0 1184 507" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Schema fluxului energetic: panouri PV, invertor, casa, statie EV, retea si baterie">
+        <defs id="fxDefs"></defs>
+        <g id="fxBg"></g>
+        <g id="fxWires"></g>
+        <g id="fxCards"></g>
+        <g id="fxArrows"></g>
+      </svg>
     </div>
+    <div class="flx-note" id="flxNote">Săgețile arată sensul real al fluxului; punctele luminoase se deplasează în funcție de putere.</div>
   </section>
 </main>
 
@@ -1576,174 +1493,301 @@ const FX = {
   stop(){ this.running=false; cancelAnimationFrame(this.raf); }
 };
 
-/* ═══════════════ pagina Flux: schema radiala, cabluri cu flux animat ═══════════════ */
+/* ═══════════════ pagina Flux: schema radiala identica cu referinta ═══════════════ */
+const SNS='http://www.w3.org/2000/svg';
+function sx(n,a){const e=document.createElementNS(SNS,n);if(a)for(const k in a)e.setAttribute(k,a[k]);return e;}
+function sxt(p,t,a){const e=sx('text',a);e.textContent=t;p.appendChild(e);return e;}
+
 const FLX={
-  cv:null,ctx:null,stage:null,W:0,H:0,raf:0,on:false,t0:0,
-  C:{am:[246,183,60],cy:[49,199,234],em:[47,208,122],vi:[157,140,255],wh:[232,241,248],co:[255,107,107]},
-  links:[
-    {a:'nPv1',b:'nTotal',k:'pv1'},
-    {a:'nPv2',b:'nTotal',k:'pv2'},
-    {a:'nTotal',b:'nInv',k:'pv'},
-    {a:'nInv',b:'nHome',k:'load'},
-    {a:'nInv',b:'nEv',k:'ev'},
-    {a:'nBat',b:'nInv',k:'bat'},
-    {a:'nGrid',b:'nInv',k:'grid'}
-  ],
+  svg:null,defs:null,bg:null,lW:null,lC:null,lA:null,
+  on:false,raf:0,t0:0,mode:'',tx:{},arc:null,wires:{},k:1,
+  C:{am:'#f6b73c',cy:'#31c7ea',em:'#2fd07a',vi:'#9d8cff',wh:'#e8f1f8'},
+  LAY:{
+    d:{vb:[0,0,1184,507],k:1,
+      lab:{t_pv1:'STRING 1 \u00b7 PV1',t_pv2:'STRING 2 \u00b7 PV2',t_inv:'\u00cenverter',t_home:'Cas\u0103',t_ev:'Sta\u021bie EV',t_grid:'Re\u021bea',t_bat:'Baterie'},
+      cards:{
+        pv1:{x:353,y:54,w:200,h:64,rx:18,kd:'gold',ic:'panel',ix:381,iy:86,is:1.15,
+          tx:[{k:'t_pv1',x:419,y:83,fs:11.5,fill:'#f6b73c',w:700,ls:0.2},
+              {k:'v_pv1',x:419,y:101,fs:13,fill:'#f8eed8',w:600}]},
+        pv2:{x:630,y:54,w:200,h:64,rx:18,kd:'gold',ic:'panel',ix:658,iy:86,is:1.15,
+          tx:[{k:'t_pv2',x:696,y:83,fs:11.5,fill:'#f6b73c',w:700,ls:0.2},
+              {k:'v_pv2',x:696,y:101,fs:13,fill:'#f8eed8',w:600}]},
+        tot:{x:502,y:174,w:188,h:42,rx:21,kd:'gold',
+          tx:[{k:'t_tot',x:596,y:200,fs:16,fill:'#fff6e2',w:700,ls:.2,an:'middle'}]},
+        inv:{x:524,y:258,w:142,h:58,rx:16,kd:'white',ic:'bolt',ix:550,iy:287,is:1.4,
+          tx:[{k:'t_inv',x:574,y:282,fs:16,fill:'#121821',w:700},
+              {k:'v_inv',x:574,y:299,fs:10,fill:'#68737f',w:600}]},
+        home:{x:758,y:242,w:138,h:58,rx:16,kd:'white',gf:'fgWhite2',ic:'house',ix:784,iy:266,is:1.0,
+          tx:[{k:'t_home',x:808,y:264,fs:14,fill:'#141b23',w:700},
+              {k:'v_home',x:808,y:285,fs:13.5,fill:'#141b23',w:700}]},
+        ev:{x:284,y:336,w:136,h:60,rx:16,kd:'cyan',ic:'plug',ix:312,iy:362,is:1.2,
+          tx:[{k:'t_ev',x:342,y:359,fs:13.5,fill:'#cbf3fb',w:700},
+              {k:'v_ev',x:342,y:380,fs:15,fill:'#f4feff',w:700}]},
+        grid:{x:758,y:336,w:140,h:60,rx:16,kd:'purple',ic:'grid',ix:786,iy:362,is:1.2,
+          tx:[{k:'t_grid',x:816,y:359,fs:15,fill:'#e6ddff',w:700},
+              {k:'v_grid',x:816,y:380,fs:15,fill:'#f8f5ff',w:700}]},
+        bat:{x:526,y:392,w:130,h:99,rx:22,kd:'green',ring:{cx:591,cy:454,r:40},
+          tx:[{k:'t_bat',x:591,y:411,fs:14,fill:'#b9f7d0',w:700,an:'middle'},
+              {k:'v_soc',x:591,y:452,fs:21,fill:'#ffffff',w:700,an:'middle'},
+              {k:'v_kwh',x:591,y:476,fs:12,fill:'#d2f8e0',w:600,an:'middle'}]}
+      },
+      wires:[
+        {id:'w1',k:'pv1',c:'am',d:'M 430 116 C 447 136, 468 149, 498 151 C 530 153, 552 158, 556 176'},
+        {id:'w2',k:'pv2',c:'am',d:'M 730 116 C 713 136, 692 149, 662 151 C 630 153, 620 158, 616 176'},
+        {id:'w3',k:'pv',c:'am',d:'M 556 214 C 558 230, 556 244, 554 258'},
+        {id:'w4',k:'pv',c:'am',d:'M 616 214 C 614 230, 614 244, 612 258'},
+        {id:'w5',k:'load',c:'wh',ar:1,ex:752,ey:270,ang:-2,d:'M 664 279 C 694 279, 722 271, 752 270'},
+        {id:'w6',k:'ev',c:'cy',ar:1,ex:424,ey:355,ang:174,d:'M 540 306 C 512 330, 466 349, 424 355'},
+        {id:'w7',k:'grid',c:'vi',ar:1,ex:752,ey:357,ang:10,d:'M 638 306 C 666 330, 710 349, 752 357'},
+        {id:'w8',k:'bat',c:'em',ar:1,ex:589,ey:388,ang:90,d:'M 588 314 C 588 340, 589 366, 589 388'}
+      ]},
+    m:{vb:[0,0,560,620],k:1.3,
+      lab:{t_pv1:'STRING 1 \u00b7 PV1',t_pv2:'STRING 2 \u00b7 PV2',t_inv:'\u00cenverter',t_home:'Cas\u0103',t_ev:'Sta\u021bie EV',t_grid:'Re\u021bea',t_bat:'Baterie'},
+      cards:{
+        pv1:{x:20,y:12,w:520,h:56,rx:18,kd:'gold',ic:'panel',ix:62,iy:40,is:1.25,
+          tx:[{k:'t_pv1',x:104,y:36,fs:12,fill:'#f6b73c',w:700,ls:.3},
+              {k:'v_pv1',x:104,y:56,fs:13,fill:'#f8eed8',w:600}]},
+        pv2:{x:20,y:82,w:520,h:56,rx:18,kd:'gold',ic:'panel',ix:62,iy:110,is:1.25,
+          tx:[{k:'t_pv2',x:104,y:106,fs:12,fill:'#f6b73c',w:700,ls:.3},
+              {k:'v_pv2',x:104,y:126,fs:13,fill:'#f8eed8',w:600}]},
+        tot:{x:175,y:176,w:210,h:46,rx:23,kd:'gold',
+          tx:[{k:'t_tot',x:280,y:205,fs:17,fill:'#fff6e2',w:700,ls:.3,an:'middle'}]},
+        inv:{x:185,y:262,w:190,h:60,rx:16,kd:'white',ic:'bolt',ix:216,iy:292,is:1.2,
+          tx:[{k:'t_inv',x:246,y:286,fs:16,fill:'#121821',w:700},
+              {k:'v_inv',x:246,y:303,fs:10,fill:'#68737f',w:600}]},
+        bat:{x:20,y:360,w:250,h:104,rx:20,kd:'green',ring:{cx:145,cy:430,r:35},
+          tx:[{k:'t_bat',x:145,y:384,fs:14,fill:'#b9f7d0',w:700,an:'middle'},
+              {k:'v_soc',x:145,y:427,fs:20,fill:'#ffffff',w:700,an:'middle'},
+              {k:'v_kwh',x:145,y:453,fs:12,fill:'#d2f8e0',w:600,an:'middle'}]},
+        grid:{x:290,y:360,w:250,h:64,rx:16,kd:'purple',ic:'grid',ix:324,iy:390,is:1.25,
+          tx:[{k:'t_grid',x:358,y:387,fs:15,fill:'#e6ddff',w:700},
+              {k:'v_grid',x:358,y:408,fs:15,fill:'#f8f5ff',w:700}]},
+        home:{x:20,y:530,w:250,h:64,rx:16,kd:'white',gf:'fgWhite2',ic:'house',ix:54,iy:558,is:1.1,
+          tx:[{k:'t_home',x:88,y:555,fs:14,fill:'#141b23',w:700},
+              {k:'v_home',x:88,y:576,fs:13.5,fill:'#141b23',w:700}]},
+        ev:{x:290,y:530,w:250,h:64,rx:16,kd:'cyan',ic:'plug',ix:324,iy:558,is:1.25,
+          tx:[{k:'t_ev',x:358,y:556,fs:13.5,fill:'#cbf3fb',w:700},
+              {k:'v_ev',x:358,y:577,fs:15,fill:'#f4feff',w:700}]}
+      },
+      wires:[
+        {id:'w1',k:'pv1',c:'am',d:'M 280 68 C 280 112, 232 132, 220 176'},
+        {id:'w2',k:'pv2',c:'am',d:'M 280 138 C 280 170, 328 150, 340 176'},
+        {id:'w3',k:'pv',c:'am',d:'M 220 222 C 220 240, 244 248, 248 262'},
+        {id:'w4',k:'pv',c:'am',d:'M 340 222 C 340 240, 316 248, 312 262'},
+        {id:'w8',k:'bat',c:'em',ar:1,ex:150,ey:352,ang:142,d:'M 250 318 C 236 330, 178 330, 154 348'},
+        {id:'w7',k:'grid',c:'vi',ar:1,ex:340,ey:352,ang:90,d:'M 320 318 C 334 330, 340 340, 340 352'},
+        {id:'w5',k:'load',c:'wh',ar:1,ex:28,ey:526,ang:70,d:'M 185 292 C 120 300, 40 330, 24 420 C 14 470, 20 504, 28 526'},
+        {id:'w6',k:'ev',c:'cy',ar:1,ex:532,ey:526,ang:110,d:'M 375 292 C 440 300, 520 330, 536 420 C 546 470, 540 504, 532 526'}
+      ]}
+  },
   init(){
-    this.cv=document.getElementById('flxCanvas');
-    this.stage=document.getElementById('flxStage');
-    if(!this.cv||!this.stage) return;
-    this.ctx=this.cv.getContext('2d');
-    new ResizeObserver(()=>this.resize()).observe(this.stage);
-    this.resize();
+    this.svg=document.getElementById('flxSvg');
+    if(!this.svg) return;
+    this.defs=this.svg.querySelector('#fxDefs');
+    this.bg=this.svg.querySelector('#fxBg');
+    this.lW=this.svg.querySelector('#fxWires');
+    this.lC=this.svg.querySelector('#fxCards');
+    this.lA=this.svg.querySelector('#fxArrows');
+    this.mkDefs();
+    this.mode='';
+    this.pick();
+    window.addEventListener('resize',()=>this.pick());
   },
-  resize(){
-    if(!this.cv||!this.ctx) return;
-    const r=this.cv.getBoundingClientRect();
-    const dpr=Math.min(window.devicePixelRatio||1,2.5);
-    this.W=r.width; this.H=r.height;
-    this.cv.width=Math.round(r.width*dpr);
-    this.cv.height=Math.round(r.height*dpr);
-    this.ctx.setTransform(dpr,0,0,dpr,0,0);
+  pick(){
+    const m=(window.innerWidth<=760)?'m':'d';
+    if(m===this.mode) return;
+    this.mode=m;
+    this.build();
+    this.update();
   },
+  mkDefs(){
+    const lg=(id,o1,o2,c1,c2)=>'<linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c1+'" stop-opacity="'+o1+'"/><stop offset="1" stop-color="'+c2+'" stop-opacity="'+o2+'"/></linearGradient>';
+    const dg=(id,c)=>'<radialGradient id="'+id+'" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff"/><stop offset=".26" stop-color="'+c+'"/><stop offset=".58" stop-color="'+c+'" stop-opacity=".42"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient>';
+    let s='<radialGradient id="fxBg" cx="50%" cy="42%" r="74%"><stop offset="0" stop-color="#0e223d" stop-opacity=".82"/><stop offset=".55" stop-color="#050e1e" stop-opacity=".5"/><stop offset="1" stop-color="#010818" stop-opacity="0"/></radialGradient>';
+    s+=lg('fgGold',.90,.90,'#282620','#463a22');
+    s+=lg('fgGold2',.88,.88,'#48341f','#2a1d0c');
+    s+=lg('fgWhite',1,1,'#b8c0c8','#a4adb7');
+    s+=lg('fgWhite2',1,1,'#9ba4ae','#b2bbc5');
+    s+=lg('fgCyan',.82,.82,'#2a6076','#134658');
+    s+=lg('fgPurple',.82,.82,'#524a8f','#241a4a');
+    s+=lg('fgGreen',.80,.80,'#123527','#2b5b43');
+    s+=lg('fgSheen',.16,0,'#ffffff','#ffffff');
+    s+=dg('fd_am',this.C.am)+dg('fd_cy',this.C.cy)+dg('fd_em',this.C.em)+dg('fd_vi',this.C.vi)+dg('fd_wh',this.C.wh);
+    this.defs.innerHTML=s;
+  },
+  clear(n){while(n.firstChild)n.removeChild(n.firstChild);},
+  build(){
+    const L=this.LAY[this.mode];
+    this.k=L.k;
+    this.svg.setAttribute('viewBox',L.vb.join(' '));
+    this.tx={};this.wires={};this.arc=null;
+    this.clear(this.bg);this.clear(this.lW);this.clear(this.lC);this.clear(this.lA);
+    const W=L.vb[2],H=L.vb[3];
+    this.bg.appendChild(sx('rect',{x:0,y:0,width:W,height:H,fill:'#010818'}));
+    this.bg.appendChild(sx('rect',{x:0,y:0,width:W,height:H,fill:'url(#fxBg)'}));
+    const par=[[.07,.62,1.1,.35],[.13,.78,.9,.26],[.22,.86,1.3,.2],[.31,.72,.8,.3],[.38,.9,1,.24],[.46,.84,1.4,.18],[.55,.93,.9,.22],[.62,.8,1.1,.25],[.7,.88,1.2,.18],[.79,.7,.8,.3],[.88,.86,1,.22],[.94,.62,1.2,.28],[.05,.35,1,.22],[.95,.4,.9,.22],[.42,.2,.8,.18],[.58,.16,.9,.16]];
+    for(const p of par)
+      this.bg.appendChild(sx('circle',{cx:(p[0]*W).toFixed(1),cy:(p[1]*H).toFixed(1),r:p[2],fill:'#cfe4ff',opacity:p[3]}));
+    for(const w of L.wires) this.wire(w);
+    for(const key in L.cards) this.card(L.cards[key]);
+    for(const w of L.wires) if(w.ar) this.arrow(w);
+    for(const key in L.lab) this.put(key,L.lab[key]);
+  },
+  wire(w){
+    const col=this.C[w.c];
+    const g=sx('g');
+    g.appendChild(sx('path',{d:w.d,fill:'none',stroke:col,'stroke-width':9,'stroke-opacity':.16,'stroke-linecap':'round',style:'filter:drop-shadow(0 0 8px '+col+')'}));
+    g.appendChild(sx('path',{d:w.d,fill:'none',stroke:col,'stroke-width':3.2,'stroke-opacity':.62,'stroke-linecap':'round'}));
+    g.appendChild(sx('path',{d:w.d,fill:'none',stroke:'#ffffff','stroke-width':1.1,'stroke-opacity':.45,'stroke-linecap':'round'}));
+    const pid='fxp_'+w.id;
+    g.appendChild(sx('path',{id:pid,d:w.d,fill:'none',stroke:'none'}));
+    this.lW.appendChild(g);
+    const dots=[],anims=[];
+    const n=2;
+    for(let i=0;i<n;i++){
+      const c=sx('circle',{r:5.5,fill:'url(#fd_'+w.c+')'});
+      const am=sx('animateMotion',{dur:'3s',repeatCount:'indefinite',begin:(-i/n*3).toFixed(2)+'s',calcMode:'paced',keyPoints:'0;1',keyTimes:'0;1',rotate:'auto'});
+      const mp=sx('mpath');
+      mp.setAttribute('href','#'+pid);
+      mp.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href','#'+pid);
+      am.appendChild(mp);
+      c.appendChild(am);
+      this.lW.appendChild(c);
+      dots.push(c);anims.push(am);
+    }
+    this.wires[w.id]={w:w,dots:dots,anims:anims,arrow:null,rev:false};
+  },
+  arrow(w){
+    const W=this.wires[w.id];
+    if(!W) return;
+    const col=this.C[w.c];
+    const g=sx('g');
+    g.appendChild(sx('path',{d:'M 0 0 L -12 -6 L -7.4 0 L -12 6 Z',fill:col,'fill-opacity':.95,style:'filter:drop-shadow(0 0 6px '+col+')'}));
+    g.appendChild(sx('path',{d:'M 0 0 L -9.6 -2.6 L -6.6 0 L -9.6 2.6 Z',fill:'#ffffff','fill-opacity':.92}));
+    g.setAttribute('transform','translate('+w.ex+','+w.ey+') rotate('+w.ang+')');
+    this.lA.appendChild(g);
+    W.arrow=g;
+  },
+  icon(t,cx,cy,s,col){
+    const g=sx('g',{transform:'translate('+cx+','+cy+') scale('+s+')'});
+    if(t==='panel'){
+      g.appendChild(sx('circle',{cx:0,cy:0,r:12.5,fill:'none',stroke:col,'stroke-width':1.7}));
+      g.appendChild(sx('path',{d:'M -4.6 -5.4 L 4.6 -5.4 L 6.6 2.4 L -6.6 2.4 Z',fill:'none',stroke:col,'stroke-width':1.5,'stroke-linejoin':'round'}));
+      g.appendChild(sx('path',{d:'M -5.7 -1.5 L 5.7 -1.5',stroke:col,'stroke-width':1.3,'stroke-linecap':'round'}));
+      g.appendChild(sx('path',{d:'M 0 2.4 L 0 6.4 M -3.8 6.4 L 3.8 6.4',stroke:col,'stroke-width':1.4,'stroke-linecap':'round'}));
+    }else if(t==='bolt'){
+      g.appendChild(sx('path',{d:'M 2 -13 L -7 1.6 L -2.6 1.6 L -4 13 L 7 -2.6 L 2.4 -2.6 Z',fill:'#12181f'}));
+    }else if(t==='house'){
+      g.appendChild(sx('path',{d:'M -11 1.6 L 0 -8.6 L 11 1.6',fill:'none',stroke:'#59636f','stroke-width':1.9,'stroke-linejoin':'round','stroke-linecap':'round'}));
+      g.appendChild(sx('path',{d:'M -8 -0.4 L -8 9.6 L 8 9.6 L 8 -0.4',fill:'none',stroke:'#59636f','stroke-width':1.7,'stroke-linejoin':'round'}));
+      g.appendChild(sx('rect',{x:-2.6,y:4,width:5.2,height:5.6,fill:'#59636f'}));
+    }else if(t==='plug'){
+      g.appendChild(sx('path',{d:'M 8.6 -9.6 A 12.5 12.5 0 1 0 10.6 7.4',fill:'none',stroke:col,'stroke-width':1.6,'stroke-linecap':'round'}));
+      g.appendChild(sx('path',{d:'M -4.2 -1.4 L 4.2 -1.4 L 4.2 5 L -4.2 5 Z',fill:'none',stroke:col,'stroke-width':1.6,'stroke-linejoin':'round'}));
+      g.appendChild(sx('path',{d:'M -2.6 -1.4 L -2.6 -7.6 M 2.6 -1.4 L 2.6 -7.6 M 0 5 L 0 9.6',stroke:col,'stroke-width':1.6,'stroke-linecap':'round'}));
+    }else if(t==='grid'){
+      for(let r=0;r<3;r++)for(let c2=0;c2<2;c2++)
+        g.appendChild(sx('rect',{x:-9.6+c2*10.6,y:-9.6+r*7,width:7.6,height:5,fill:'none',stroke:'#d9cfff','stroke-width':1.4,'stroke-linejoin':'round'}));
+    }
+    return g;
+  },
+  card(c){
+    const k=this.k,g=sx('g');
+    const st=c.kd;
+    const stroke={gold:'#e0a63c',white:'#aeb8c2',cyan:'#4fd2ef',purple:'#b49bff',green:'#6ceaa0'}[st];
+    const fill=c.gf?('url(#'+c.gf+')'):{gold:(c.rx>20)?'url(#fgGold2)':'url(#fgGold)',white:'url(#fgWhite)',cyan:'url(#fgCyan)',purple:'url(#fgPurple)',green:'url(#fgGreen)'}[st];
+    const glow={gold:'#f6b73c',white:'#cfe0ee',cyan:'#31c7ea',purple:'#9d8cff',green:'#2fd07a'}[st];
+    const iw=st==='white'?1:1.5;
+    g.appendChild(sx('rect',{x:c.x,y:c.y,width:c.w,height:c.h,rx:c.rx,fill:'none',stroke:glow,'stroke-width':iw+.4,'stroke-opacity':st==='white'?.35:.9,style:'filter:drop-shadow(0 0 '+(st==='white'?4:10)+'px '+glow+')'}));
+    g.appendChild(sx('rect',{x:c.x,y:c.y,width:c.w,height:c.h,rx:c.rx,fill:fill,stroke:stroke,'stroke-width':iw,'stroke-opacity':.92}));
+    g.appendChild(sx('rect',{x:c.x+1.4,y:c.y+1.4,width:c.w-2.8,height:c.h-2.8,rx:Math.max(2,c.rx-1),fill:'url(#fgSheen)'}));
+    if(c.ic){
+      const icol=c.ic==='bolt'?'#12181f':c.ic==='house'?'#7b858f':st==='gold'?'#f7cd6b':st==='cyan'?'#8ceafb':'#d9cfff';
+      g.appendChild(this.icon(c.ic,c.ix,c.iy,(c.is||1),icol));
+    }
+    if(c.ring){
+      const R=c.ring;
+      g.appendChild(sx('circle',{cx:R.cx,cy:R.cy,r:R.r,fill:'none',stroke:'#ffffff','stroke-opacity':.12,'stroke-width':7}));
+      const arc=sx('circle',{cx:R.cx,cy:R.cy,r:R.r,fill:'none',stroke:'#7df0a8','stroke-width':7,'stroke-linecap':'round',pathLength:100,'stroke-dasharray':'86 100',transform:'rotate(135 '+R.cx+' '+R.cy+')',style:'filter:drop-shadow(0 0 6px #2fd07a)'});
+      g.appendChild(arc);
+      this.arc=arc;
+    }
+    for(const t of c.tx){
+      const e=sxt(g,'',{x:t.x,y:t.y,'font-size':(t.fs*k).toFixed(2),fill:t.fill,'font-weight':t.w||700,'text-anchor':t.an||'start','letter-spacing':((t.ls||0)*k).toFixed(2)});
+      this.tx[t.k]=e;
+    }
+    this.lC.appendChild(g);
+  },
+  put(k,v){const e=this.tx[k];if(e)e.textContent=v;},
   show(on){
     if(on===this.on) return;
     this.on=on;
-    if(on){ this.t0=performance.now(); this.loop(this.t0); }
+    if(on){this.t0=performance.now();this.update();this.loop(this.t0);}
     else cancelAnimationFrame(this.raf);
   },
   loop(ts){
     if(!this.on) return;
     this.update();
-    this.draw(ts);
     this.raf=requestAnimationFrame(t=>this.loop(t));
   },
-  box(id){
-    const el=document.getElementById(id);
-    if(!el) return null;
-    const st=this.stage.getBoundingClientRect(), r=el.getBoundingClientRect();
-    return {l:r.left-st.left,t:r.top-st.top,r:r.right-st.left,b:r.bottom-st.top,
-            w:r.width,h:r.height,
-            cx:r.left-st.left+r.width/2,cy:r.top-st.top+r.height/2};
-  },
-  edge(B,p){
-    const dx=p.x-B.cx, dy=p.y-B.cy;
-    if(Math.abs(dx)*B.h>Math.abs(dy)*B.w){
-      const t=((dx>0?B.r:B.l)-B.cx)/(dx||1);
-      return {x:B.cx+dx*t,y:B.cy+dy*t};
-    }
-    const t=((dy>0?B.b:B.t)-B.cy)/(dy||1);
-    return {x:B.cx+dx*t,y:B.cy+dy*t};
-  },
-  curve(p0,p3){
-    const dx=p3.x-p0.x, dy=p3.y-p0.y, len=Math.hypot(dx,dy)||1;
-    const off=Math.min(len*0.16,60);
-    const nx=-dy/len, ny=dx/len;
-    return {p0:p0,p3:p3,
-      p1:{x:p0.x+dx*0.3+nx*off,y:p0.y+dy*0.3+ny*off},
-      p2:{x:p0.x+dx*0.7+nx*off,y:p0.y+dy*0.7+ny*off}};
-  },
-  at(c,t){
-    const u=1-t,a=u*u*u,b=3*u*u*t,d=3*u*t*t,e=t*t*t;
-    return {x:a*c.p0.x+b*c.p1.x+d*c.p2.x+e*c.p3.x,
-            y:a*c.p0.y+b*c.p1.y+d*c.p2.y+e*c.p3.y};
-  },
-  state(){
+  update(){
+    if(!this.mode||!this.tx||!Object.keys(this.tx).length) return;
     const d=S.data||{};
-    const pv=num(d.pv_power,0)||0;
-    const load=num(d.load_power,0)||0;
-    const ev=num(d.ev_power,0)||0;
-    const bat=num(d.battery_power,0)||0;
-    const grid=num(d.grid_power,0)||0;
-    const v1=num(d.pv1_voltage),i1=num(d.pv1_current);
-    const v2=num(d.pv2_voltage),i2=num(d.pv2_current);
-    const p1=(v1&&i1)?v1*i1:pv/2, p2=(v2&&i2)?v2*i2:pv/2;
-    return {
-      pv1:{w:p1,dir:1,c:'am'}, pv2:{w:p2,dir:1,c:'am'}, pv:{w:pv,dir:1,c:'am'},
-      load:{w:load,dir:1,c:'wh'}, ev:{w:ev,dir:1,c:'cy'},
-      bat:{w:bat,dir:bat>=0?-1:1,c:bat>=0?'cy':'am'},
-      grid:{w:grid,dir:grid>=0?-1:1,c:grid>=0?'co':'em'}
-    };
+    const pv=num(d.pv_power,0)||0,load=num(d.load_power,0)||0,ev=num(d.ev_power,0)||0;
+    const bat=num(d.battery_power,0)||0,grid=num(d.grid_power,0)||0;
+    const bv=num(d.battery_voltage,0)||0,bc=num(d.battery_current,0)||0;
+    const temp=num(d.temperature),soc=num(d.battery_soc);
+    const v1=num(d.pv1_voltage),i1=num(d.pv1_current),v2=num(d.pv2_voltage),i2=num(d.pv2_current);
+    const remAh=num(d.bms_battery_remaining);
+    const p1=(v1&&i1)?v1*i1:pv/2,p2=(v2&&i2)?v2*i2:pv/2;
+    const f1=v=>(Math.round(v*10)/10).toFixed(1);
+    this.put('v_pv1',(v1&&i1)?(Math.round(v1)+' V \u00b7 '+f1(i1)+' A \u00b7 '+f1(p1/1000)+' kW'):'\u2013 V \u00b7 \u2013 A \u00b7 \u2013 kW');
+    this.put('v_pv2',(v2&&i2)?(Math.round(v2)+' V \u00b7 '+f1(i2)+' A \u00b7 '+f1(p2/1000)+' kW'):'\u2013 V \u00b7 \u2013 A \u00b7 \u2013 kW');
+    this.put('t_tot','TOTAL PV '+f1(pv/1000)+' kW');
+    this.put('v_inv',bv>0?(Math.round(bv)+' V \u00b7 '+f1(Math.abs(bc))+' A'+(temp!==null?' \u00b7 '+Math.round(temp)+' \u00b0C':'')):'\u2013 V \u00b7 \u2013 A');
+    this.put('v_home',f1(load/1000)+' kW');
+    this.put('v_ev',f1(ev/1000)+' kW');
+    this.put('v_grid',f1(Math.abs(grid)/1000)+' kW');
+    this.put('v_soc',soc!==null?(Math.round(soc)+'%'):'\u2013');
+    const kwh=(remAh!==null&&bv>0)?(remAh*bv/1000):null;
+    this.put('v_kwh',kwh!==null?(f1(kwh)+' kWh'):'\u2013 kWh');
+    if(this.arc){
+      const s=soc!==null?Math.max(0,Math.min(100,soc)):0;
+      this.arc.setAttribute('stroke-dasharray',s.toFixed(1)+' 100');
+    }
+    const ge=this.tx['v_grid'];
+    if(ge) ge.setAttribute('fill',grid>20?'#ffb3b3':grid<-20?'#8ff0b4':'#f8f5ff');
+    this.flow({pv1:pv,pv2:pv,pv:pv,load:load,ev:ev,grid:grid,bat:bat});
+    const note=document.getElementById('flxNote');
+    if(note){
+      const bd=bat>20?'\u00eenkarcare':bat<-20?'descarcare':'oprire';
+      const gd=grid>20?'import':grid<-20?'export':'idle';
+      note.textContent='S\u0103ge\u021bile arat\u0103 sensul real al fluxului \u00b7 Baterie '+(bat>=0?'+':'')+f1(bat/1000)+' kW ('+bd+') \u00b7 Re\u021bea '+f1(Math.abs(grid)/1000)+' kW ('+gd+')';
+    }
   },
-  draw(ts){
-    const ctx=this.ctx;
-    if(!ctx||!this.W) return;
-    ctx.clearRect(0,0,this.W,this.H);
-    const st=this.state();
-    const time=(ts-this.t0)/1000;
-    for(const L of this.links){
-      const A=this.box(L.a), B=this.box(L.b);
-      if(!A||!B) continue;
-      const p0=this.edge(A,{x:B.cx,y:B.cy});
-      const p3=this.edge(B,{x:A.cx,y:A.cy});
-      const c=this.curve(p0,p3);
-      const s=st[L.k], mag=Math.abs(s.w||0), active=mag>30;
-      const rgb=this.C[s.c];
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(p0.x,p0.y);
-      ctx.bezierCurveTo(c.p1.x,c.p1.y,c.p2.x,c.p2.y,p3.x,p3.y);
-      ctx.lineWidth=active?2:1.2;
-      ctx.lineCap='round';
-      ctx.strokeStyle=active?('rgba('+rgb+',.55)'):'rgba(232,241,248,.07)';
-      if(active){ctx.shadowColor='rgba('+rgb+',.45)';ctx.shadowBlur=8;}
-      ctx.stroke();
-      ctx.restore();
-      if(!active) continue;
-      const ang=Math.atan2(p3.y-c.p2.y,p3.x-c.p2.x);
-      ctx.save();
-      ctx.translate(p3.x,p3.y); ctx.rotate(ang);
-      ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(-7,-3.4); ctx.lineTo(-7,3.4); ctx.closePath();
-      ctx.fillStyle='rgba('+rgb+',.9)'; ctx.fill();
-      ctx.restore();
-      const sp=(0.16+Math.min(1,mag/4000)*0.5)*(s.dir>=0?1:-1);
-      for(let i=0;i<3;i++){
-        let t=(time*sp+i/3)%1; if(t<0) t+=1;
-        const p=this.at(c,t);
-        const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,5);
-        g.addColorStop(0,'rgba(255,255,255,.95)');
-        g.addColorStop(.3,'rgba('+rgb+',.75)');
-        g.addColorStop(1,'rgba('+rgb+',0)');
-        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(p.x,p.y,5,0,6.2832); ctx.fill();
+  flow(m){
+    for(const id in this.wires){
+      const W=this.wires[id],w=W.w;
+      const mag=Math.abs(m[w.k]||0);
+      const act=mag>20;
+      const dur=Math.max(1.5,Math.min(6,6-mag/1400)).toFixed(2);
+      for(let i=0;i<W.anims.length;i++){
+        W.anims[i].setAttribute('dur',dur+'s');
+        W.dots[i].setAttribute('opacity',act?'1':'0');
+      }
+      let rev=false;
+      if(w.k==='bat') rev=bat0(m.bat);
+      else if(w.k==='grid') rev=m.grid>0;
+      if(rev!==W.rev){
+        W.rev=rev;
+        const kp=rev?'1;0':'0;1';
+        for(const a of W.anims) a.setAttribute('keyPoints',kp);
+        if(W.arrow) W.arrow.setAttribute('transform','translate('+w.ex+','+w.ey+') rotate('+(w.ang+(rev?180:0))+')');
       }
     }
-  },
-  update(){
-    const d=S.data||{};
-    const pv=num(d.pv_power,0)||0;
-    const load=num(d.load_power,0)||0;
-    const ev=num(d.ev_power,0)||0;
-    const bat=num(d.battery_power,0)||0;
-    const grid=num(d.grid_power,0)||0;
-    const bv=num(d.battery_voltage,0)||0, bc=num(d.battery_current,0)||0;
-    const temp=num(d.temperature);
-    const soc=num(d.battery_soc);
-    const v1=num(d.pv1_voltage), i1=num(d.pv1_current);
-    const v2=num(d.pv2_voltage), i2=num(d.pv2_current);
-    const remAh=num(d.bms_battery_remaining);
-    const kwh=(remAh!==null&&bv>0)?(remAh*bv/1000):null;
-    const kw=v=>((v||0)/1000).toFixed(1);
-    set('fxPv1',(v1&&i1)?(Math.round(v1)+' V · '+Math.round(i1)+' A'):'– V · – A');
-    set('fxSPv1',kw((v1&&i1)?v1*i1:pv/2)+' kW');
-    set('fxPv2',(v2&&i2)?(Math.round(v2)+' V · '+Math.round(i2)+' A'):'– V · – A');
-    set('fxSPv2',kw((v2&&i2)?v2*i2:pv/2)+' kW');
-    set('fxTotal',kw(pv)+' kW');
-    set('fxSTotal',pv>20?'Producând':'Inactiv');
-    set('fxInv',bv>0?(Math.round(bv)+' V · '+Math.round(Math.abs(bc))+' A'):'– V · – A');
-    set('fxSInv',temp!==null?(Math.round(temp)+' °C'):'– °C');
-    set('fxHome',kw(load)+' kW');
-    set('fxSHome',load>20?'Consum':'Oprire');
-    set('fxEv',kw(ev)+' kW');
-    set('fxSEv',d.ev_state_label||(d.ev_on?'Încarcă':'Fără vehicul'));
-    set('fxBat',kwh!==null?(kwh.toFixed(1)+' kWh'):'– kWh');
-    set('fxSBat',bat>20?('Se încarcă · '+kw(bat)+' kW'):bat<-20?('Se descarcă · '+kw(bat)+' kW'):'Oprire');
-    set('vGrid',(grid>0?'+':'')+kw(grid)+' kW');
-    set('fxSGrid',grid>20?'Import':grid<-20?'Export':'Idle');
-    const ring=document.getElementById('flxSocRing');
-    if(ring) ring.setAttribute('stroke-dashoffset',String(100-(soc!==null?Math.max(0,Math.min(100,soc)):0)));
-    set('flxSocPct',soc!==null?(Math.round(soc)+'%'):'–');
   }
 };
+function bat0(v){return v<0;}
 
 /* ═══════════════ navigație ═══════════════ */
 $$('.tab').forEach(t=>t.addEventListener('click',()=>{
@@ -1753,6 +1797,7 @@ $$('.tab').forEach(t=>t.addEventListener('click',()=>{
   const pg=document.querySelector('[data-page="'+t.dataset.go+'"]');
   if(pg)pg.classList.add('on');
   S.page=t.dataset.go;
+  document.body.classList.toggle('flux',t.dataset.go==='flux');
   FLX.show(t.dataset.go==='flux');
   window.scrollTo(0,0);
 }));
